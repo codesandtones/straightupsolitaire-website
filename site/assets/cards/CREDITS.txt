@@ -1,0 +1,13 @@
+jd.webp ... qs.webp (the twelve jacks, queens and kings), and the same art inside
+../game-ipad.webp, ../game-phone-dark.webp:
+
+Vector Playing Cards 3.2
+Copyright 2011, 2025 Chris Aguilar <conjurenation@gmail.com>
+https://totalnonsense.com/open-source-vector-playing-cards/
+Licensed under LGPL 3.0: https://www.gnu.org/licenses/lgpl-3.0.html
+
+Modified by Straight Up Solitaire on 2026-12-28: cropped to the upper part of each
+picture, tinted to the color of the card, and saved as WebP. The original vector files
+are available from the address above.
+
+simple-*.svg are our own drawings for the Simple deck.

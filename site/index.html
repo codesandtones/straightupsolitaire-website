@@ -3,159 +3,260 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Straight Up Solitaire — Klondike for iPhone and iPad</title>
-<meta name="description" content="Straight Up Solitaire is a focused game of Klondike for iPhone and iPad: Draw 1 or Draw 3, unlimited undo and hints, and cards that lift and settle with weight. No scores, no streaks, no rewards. Just you and the cards.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#17573d" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b2a1e" media="(prefers-color-scheme: dark)">
+<title>Straight Up Solitaire — No ads. Pay once.</title>
+<meta name="description" content="Straight Up Solitaire is Klondike solitaire for iPhone and iPad. No ads, no account and no tracking. Pay once, and it is yours.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#315a83">
 <link rel="canonical" href="https://straightupsolitaire.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="home.css">
+<script src="home.js" defer></script>
+<noscript><style>.wins button, .stage-place { display: none; }</style></noscript>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Straight Up Solitaire">
 <meta property="og:title" content="Straight Up Solitaire">
-<meta property="og:description" content="A focused game of Klondike for iPhone and iPad. Just you and the cards.">
+<meta property="og:description" content="Just you and the cards. No ads, and you pay only once.">
 <meta property="og:url" content="https://straightupsolitaire.com/">
-<!-- Placeholder image: replace with a real 1200×630 image before launch. -->
-<meta property="og:image" content="https://straightupsolitaire.com/assets/og-image-placeholder.jpg">
+<meta property="og:image" content="https://straightupsolitaire.com/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Straight Up Solitaire wordmark on green felt">
+<meta property="og:image:alt" content="Straight Up Solitaire, beside a large ace of spades on a blue table">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html" aria-current="page"><img src="favicon.svg" alt="" width="28" height="28">Straight Up Solitaire</a>
-    <nav class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="support.html">Support</a></li>
-        <li><a href="privacy.html">Privacy</a></li>
-      </ul>
+<!-- Shapes used by the cards on this page and by home.js -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="suit-s" d="M178 111C171.9 126.86 124.32 152.48 124.32 184.2C124.32 206.16 153.6 215.92 170.68 201.28C173.12 217.14 167.02 225.68 152.38 233L203.62 233C188.98 225.68 182.88 217.14 185.32 201.28C202.4 215.92 231.68 206.16 231.68 184.2C231.68 152.48 184.1 126.86 178 111Z"/>
+    <path id="suit-h" d="M50 92C30 74 0 57 0 28C0 12 12 0 27 0C38 0 46 6 50 15C54 6 62 0 73 0C88 0 100 12 100 28C100 57 70 74 50 92Z"/>
+    <path id="suit-d" d="M40 0C50 18 63 35 80 50C63 65 50 82 40 100C30 82 17 65 0 50C17 35 30 18 40 0Z"/>
+    <g id="suit-c"><circle cx="50" cy="27" r="22"/><circle cx="25" cy="58" r="22"/><circle cx="75" cy="58" r="22"/><circle cx="50" cy="47" r="12"/><path d="M45 50L55 50C55 78 60 88 72 100L28 100C40 88 45 78 45 50Z"/></g>
+    <path id="star" d="M12 1.8c.5 0 .9.3 1.1.7l2.6 5.6 6.1.8c1 .1 1.4 1.4.7 2.1l-4.5 4.2 1.2 6c.2 1-.9 1.8-1.8 1.3L12 19.5l-5.4 3c-.9.5-2-.3-1.8-1.3l1.2-6-4.5-4.2c-.7-.7-.3-2 .7-2.1l6.1-.8 2.6-5.6c.2-.4.6-.7 1.1-.7z"/>
+  </defs>
+</svg>
+
+<!-- 1. Top -->
+<div class="hero-home on-dark" id="top">
+  <header class="inner top">
+    <a class="home" href="#top"><img src="favicon.svg" alt="" width="36" height="36">Straight Up Solitaire</a>
+    <nav aria-label="Main">
+      <a href="support.html">Support</a>
+      <a class="privacy" href="privacy.html">Privacy</a>
     </nav>
+  </header>
+  <div class="inner pitch">
+    <h1>Straight<br>Up<br>Solitaire</h1>
+    <p>Just you and the cards. No ads, and you pay only once.</p>
+    <!-- APP-STORE-URL-TBD: replace both links on this page with the App Store link. -->
+    <a class="button" href="APP-STORE-URL-TBD">Get it on the App Store</a>
   </div>
-</header>
+  <div class="ace" aria-hidden="true"><span>A<svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></span><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+</div>
 
 <main id="main">
-  <section class="hero" aria-labelledby="app-name">
-    <div class="wrap">
-      <svg class="hero-fan" viewBox="0 0 320 175" aria-hidden="true" focusable="false">
-        <g transform="translate(160 195)">
-          <g transform="rotate(-36) translate(-40 -172)">
-            <rect class="c-shadow" x="3" y="5" width="80" height="112" rx="8"/>
-            <rect class="c-face" width="80" height="112" rx="8"/>
-            <text class="c-ink" x="9" y="30" font-family="Georgia, serif" font-size="24" font-weight="700">A</text>
-            <text class="c-ink" x="40" y="84" font-family="Georgia, serif" font-size="46" text-anchor="middle">&#9827;&#xFE0E;</text>
-          </g>
-          <g transform="rotate(-12) translate(-40 -182)">
-            <rect class="c-shadow" x="3" y="5" width="80" height="112" rx="8"/>
-            <rect class="c-face" width="80" height="112" rx="8"/>
-            <text class="c-red" x="9" y="30" font-family="Georgia, serif" font-size="24" font-weight="700">A</text>
-            <text class="c-red" x="40" y="84" font-family="Georgia, serif" font-size="46" text-anchor="middle">&#9830;&#xFE0E;</text>
-          </g>
-          <g transform="rotate(12) translate(-40 -182)">
-            <rect class="c-shadow" x="3" y="5" width="80" height="112" rx="8"/>
-            <rect class="c-face" width="80" height="112" rx="8"/>
-            <text class="c-red" x="9" y="30" font-family="Georgia, serif" font-size="24" font-weight="700">A</text>
-            <text class="c-red" x="40" y="84" font-family="Georgia, serif" font-size="46" text-anchor="middle">&#9829;&#xFE0E;</text>
-          </g>
-          <g transform="rotate(36) translate(-40 -172)">
-            <rect class="c-shadow" x="3" y="5" width="80" height="112" rx="8"/>
-            <rect class="c-face" width="80" height="112" rx="8"/>
-            <text class="c-ink" x="9" y="30" font-family="Georgia, serif" font-size="24" font-weight="700">A</text>
-            <text class="c-ink" x="40" y="84" font-family="Georgia, serif" font-size="46" text-anchor="middle">&#9824;&#xFE0E;</text>
-          </g>
-        </g>
-      </svg>
-      <p class="eyebrow">Klondike</p>
-      <h1 class="wordmark" id="app-name">Straight Up Solitaire</h1>
-      <p class="tagline">Just you and the cards.</p>
-      <p class="pitch">The Klondike you know, on iPhone and iPad, with no scores, streaks, or rewards in the way.</p>
-      <!-- APP-STORE-URL-TBD: replace the href with the App Store link. Use Apple's official badge only under Apple's marketing guidelines; do not hotlink it. -->
-      <a class="button" href="APP-STORE-URL-TBD">Download on the App Store</a>
-      <p class="store-note">For iPhone and iPad.</p>
+  <!-- 2. Cards -->
+  <section class="band sheet">
+    <div class="inner stack">
+      <div class="head">
+        <h2>Cards you can read<br>at arm’s length</h2>
+        <p>Every card has a big number and a big suit. Pick the deck you like.</p>
+      </div>
+      <div class="decks">
+        <div class="deck">
+          <div class="felt" aria-hidden="true">
+            <div class="card red"><b>K</b><svg class="corner" viewBox="0 0 100 92"><use href="#suit-h"/></svg><img class="face" src="assets/cards/kh.webp" alt=""></div>
+            <div class="card"><b>Q</b><svg class="corner" viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg><img class="face" src="assets/cards/qs.webp" alt=""></div>
+            <div class="card red"><b>J</b><svg class="corner d" viewBox="0 0 80 100"><use href="#suit-d"/></svg><img class="face" src="assets/cards/jd.webp" alt=""></div>
+            <div class="card"><b class="ten">10</b><svg class="corner" viewBox="0 0 100 100"><use href="#suit-c"/></svg><svg class="pip" viewBox="0 0 100 100"><use href="#suit-c"/></svg></div>
+          </div>
+          <h3>Classic</h3>
+          <p>The kings, queens and jacks you know.</p>
+        </div>
+        <div class="deck">
+          <div class="felt" aria-hidden="true">
+            <div class="card red"><b>K</b><svg class="corner" viewBox="0 0 100 92"><use href="#suit-h"/></svg><img class="simple" src="assets/cards/simple-king.svg" alt=""></div>
+            <div class="card"><b>Q</b><svg class="corner" viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg><img class="simple" src="assets/cards/simple-queen.svg" alt=""></div>
+            <div class="card red"><b>J</b><svg class="corner d" viewBox="0 0 80 100"><use href="#suit-d"/></svg><img class="simple" src="assets/cards/simple-jack.svg" alt=""></div>
+            <div class="card"><b>A</b><svg class="corner" viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg><img class="simple plain" src="assets/cards/simple-ace.svg" alt=""></div>
+          </div>
+          <h3>Simple</h3>
+          <p>Calmer drawings, and less to look at.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="features-title">
-    <div class="wrap">
-      <h2 id="features-title">Familiar rules, nothing in the way</h2>
-      <ul class="features">
-        <li>
-          <h3><span class="suit" aria-hidden="true">&#9824;&#xFE0E;</span>Draw 1 or Draw 3</h3>
-          <p>Pick the classic one-card draw or the harder three-card draw. Recycle the stock as often as you like.</p>
-        </li>
-        <li>
-          <h3><span class="suit" aria-hidden="true">&#9829;&#xFE0E;</span>Unlimited undo and hints</h3>
-          <p>Take back any move, draw, or recycle. A hint outlines a legal move without playing it, and VoiceOver reads it aloud.</p>
-        </li>
-        <li>
-          <h3><span class="suit" aria-hidden="true">&#9827;&#xFE0E;</span>Know when a deal is lost</h3>
-          <p>Dead-end detection works quietly in the background and speaks up only when it proves the game cannot be won. Turn it off any time.</p>
-        </li>
-        <li>
-          <h3><span class="suit" aria-hidden="true">&#9830;&#xFE0E;</span>Cards with weight</h3>
-          <p>Cards lift, tilt, cast soft shadows, and settle. Tune the feel with Calm, Balanced, or Lively presets, adjust haptics, and pick a win celebration. Reduce Motion is respected.</p>
-        </li>
-        <li>
-          <h3><span class="suit" aria-hidden="true">&#9824;&#xFE0E;</span>Two decks</h3>
-          <p>Classic shows the original illustrated faces. Large puts a bold rank and suit across the top of each card, so they stay readable in long columns on a small screen.</p>
-        </li>
-        <li>
-          <h3><span class="suit" aria-hidden="true">&#9829;&#xFE0E;</span>Light and dark tables</h3>
-          <p>Deep green felt that follows your system appearance, or stays Light or Dark. Place the board top or center, left or right.</p>
-        </li>
-        <li>
-          <h3><span class="suit" aria-hidden="true">&#9827;&#xFE0E;</span>Pick up where you left off</h3>
-          <p>The game saves after every action. Continue resumes your deal, undo history included.</p>
-        </li>
-        <li>
-          <h3><span class="suit" aria-hidden="true">&#9830;&#xFE0E;</span>No account, no tracking</h3>
-          <p>No sign-in, no ads, and no analytics. Your games and settings stay on your device. Read the <a href="privacy.html">privacy policy</a>.</p>
-        </li>
-      </ul>
+  <!-- 3. One thumb. The buttons move the cards with CSS alone. -->
+  <section class="band sand thumb">
+    <div class="inner">
+      <div class="text">
+        <h2>Play with<br>one thumb</h2>
+        <p>Move the cards to the center of the screen, where your thumb can reach them. Put the deck on the side of the hand that you use.</p>
+        <fieldset class="choice">
+          <legend>Cards</legend>
+          <div>
+            <label><input type="radio" name="cards" id="cards-top" autocomplete="off"><span>Top</span></label>
+            <label><input type="radio" name="cards" autocomplete="off" checked><span>Center</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="choice">
+          <legend>Deck</legend>
+          <div>
+            <label><input type="radio" name="deck" id="deck-left" autocomplete="off"><span>Left</span></label>
+            <label><input type="radio" name="deck" autocomplete="off" checked><span>Right</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="phone-place">
+        <div class="phone felt" role="img" aria-label="The game with the cards at the center and the deck on the right">
+          <div class="screen">
+            <svg class="reach" viewBox="0 0 402 874"><circle cx="400" cy="780" r="670" fill="rgba(242,193,78,.16)" stroke="#f2c14e" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 12"/></svg>
+            <div class="moves all">
+              <div class="moves aces">
+                <div class="card slot" style="--x:6;--y:250"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+                <div class="card red" style="--x:62.25;--y:250"><b>2</b><svg class="corner" viewBox="0 0 100 92"><use href="#suit-h"/></svg><svg class="pip" viewBox="0 0 100 92"><use href="#suit-h"/></svg></div>
+                <div class="card slot" style="--x:118.5;--y:250"><svg class="d" viewBox="0 0 80 100"><use href="#suit-d"/></svg></div>
+                <div class="card slot" style="--x:174.75;--y:250"><svg viewBox="0 0 100 100"><use href="#suit-c"/></svg></div>
+              </div>
+              <div class="moves turned">
+                <div class="card" style="--x:287.25;--y:250"><b>J</b><svg class="corner" viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg><img class="face" src="assets/cards/js.webp" alt=""></div>
+              </div>
+              <div class="moves stock">
+                <div class="card back" style="--x:343.5;--y:250"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              </div>
+              <div class="card red" style="--x:6;--y:340"><b>K</b><svg class="corner d" viewBox="0 0 80 100"><use href="#suit-d"/></svg><img class="face" src="assets/cards/kd.webp" alt=""></div>
+              <div class="card" style="--x:6;--y:366"><b>Q</b><svg class="corner" viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg><img class="face" src="assets/cards/qs.webp" alt=""></div>
+              <div class="card red" style="--x:6;--y:392"><b>J</b><svg class="corner d" viewBox="0 0 80 100"><use href="#suit-d"/></svg><img class="face" src="assets/cards/jd.webp" alt=""></div>
+              <div class="card" style="--x:6;--y:418"><b class="ten">10</b><svg class="corner" viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg><svg class="pip" viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card back" style="--x:62.25;--y:340"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card" style="--x:62.25;--y:350"><b>J</b><svg class="corner" viewBox="0 0 100 100"><use href="#suit-c"/></svg><img class="face" src="assets/cards/jc.webp" alt=""></div>
+              <div class="card back" style="--x:118.5;--y:340"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card back" style="--x:118.5;--y:350"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card" style="--x:118.5;--y:360"><b>6</b><svg class="corner" viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg><svg class="pip" viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card red" style="--x:118.5;--y:386"><b>5</b><svg class="corner" viewBox="0 0 100 92"><use href="#suit-h"/></svg><svg class="pip" viewBox="0 0 100 92"><use href="#suit-h"/></svg></div>
+              <div class="card back" style="--x:174.75;--y:340"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card back" style="--x:174.75;--y:350"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card back" style="--x:174.75;--y:360"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card" style="--x:174.75;--y:370"><b>7</b><svg class="corner" viewBox="0 0 100 100"><use href="#suit-c"/></svg><svg class="pip" viewBox="0 0 100 100"><use href="#suit-c"/></svg></div>
+              <div class="card back" style="--x:231;--y:340"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card back" style="--x:231;--y:350"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card back" style="--x:231;--y:360"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card back" style="--x:231;--y:370"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card red" style="--x:231;--y:380"><b>9</b><svg class="corner" viewBox="0 0 100 92"><use href="#suit-h"/></svg><svg class="pip" viewBox="0 0 100 92"><use href="#suit-h"/></svg></div>
+              <div class="card back" style="--x:287.25;--y:340"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card back" style="--x:287.25;--y:350"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card back" style="--x:287.25;--y:360"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card back" style="--x:287.25;--y:370"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card back" style="--x:287.25;--y:380"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card" style="--x:287.25;--y:390"><b>K</b><svg class="corner" viewBox="0 0 100 100"><use href="#suit-c"/></svg><img class="face" src="assets/cards/kc.webp" alt=""></div>
+              <div class="card back" style="--x:343.5;--y:340"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card back" style="--x:343.5;--y:350"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card back" style="--x:343.5;--y:360"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card back" style="--x:343.5;--y:370"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card back" style="--x:343.5;--y:380"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card back" style="--x:343.5;--y:390"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card" style="--x:343.5;--y:400"><b>5</b><svg class="corner" viewBox="0 0 100 100"><use href="#suit-c"/></svg><svg class="pip" viewBox="0 0 100 100"><use href="#suit-c"/></svg></div>
+            </div>
+            <div class="bar"><span><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>Menu</span><span><svg viewBox="0 0 24 24"><path d="M12 2.75a6.25 6.25 0 0 0-3.75 11.25c.55.42.75.95.75 1.6V17h6v-1.4c0-.65.2-1.18.75-1.6A6.25 6.25 0 0 0 12 2.75z"/><path d="M9.25 20h5.5"/></svg>Hint</span><span><svg viewBox="0 0 24 24"><path d="M8.5 4.5L4 9l4.5 4.5"/><path d="M4 9h10.5a5.75 5.75 0 0 1 0 11.5H9"/></svg>Undo</span></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="shots-title">
-    <div class="wrap">
-      <h2 id="shots-title">On the table</h2>
-      <!-- PLACEHOLDER: replace these images with real App Store screenshots (issue #101). -->
-      <ul class="shots" tabindex="0" aria-label="Screenshots">
-        <li>
-          <figure>
-            <img src="assets/screenshot-placeholder-1.svg" width="390" height="844" alt="Placeholder for a screenshot of a game on the light green table" loading="lazy">
-            <figcaption>The light table (placeholder)</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="assets/screenshot-placeholder-2.svg" width="390" height="844" alt="Placeholder for a screenshot of a game on the dark table" loading="lazy">
-            <figcaption>The dark table (placeholder)</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="assets/screenshot-placeholder-3.svg" width="390" height="844" alt="Placeholder for a screenshot of the Card feel panel beside the table" loading="lazy">
-            <figcaption>Card feel settings (placeholder)</figcaption>
-          </figure>
-        </li>
-      </ul>
+  <!-- 4. Ways to win. home.js fills the stage. -->
+  <section class="band wins">
+    <div class="inner">
+      <div class="text">
+        <h2>100 ways<br>to win</h2>
+        <p>Finish a game and the cards celebrate, in a different way each time.</p>
+        <button type="button">Show me another</button>
+      </div>
+      <div class="stage-place"><div class="stage" aria-hidden="true"></div></div>
+    </div>
+  </section>
+
+  <!-- 5. Hint, Undo, save -->
+  <section class="band sheet">
+    <div class="inner stack">
+      <h2>Easy to start,<br>easy to fix</h2>
+      <div class="points">
+        <div class="point">
+          <div class="picture felt" aria-hidden="true">
+            <div class="hint">
+              <div class="card" style="--x:20;--y:40"><b class="ten">10</b><svg class="corner" viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg><svg class="pip" viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card red" style="--x:196;--y:0"><b>9</b><svg class="corner" viewBox="0 0 100 92"><use href="#suit-h"/></svg><svg class="pip" viewBox="0 0 100 92"><use href="#suit-h"/></svg></div>
+              <svg class="arrow" viewBox="0 0 300 190"><path d="M238 142C225 180 150 184 116 128" stroke-dasharray="1 11"/><path d="M131 130L114 125L111 142"/></svg>
+            </div>
+          </div>
+          <h3>Hint shows a move</h3>
+          <p>It points at the card, and tells you why the move helps.</p>
+        </div>
+        <div class="point">
+          <div class="picture felt" aria-hidden="true">
+            <div>
+              <div class="card" style="--x:0;--y:0;opacity:0.18"><b>7</b><svg class="corner" viewBox="0 0 100 100"><use href="#suit-c"/></svg><svg class="pip" viewBox="0 0 100 100"><use href="#suit-c"/></svg></div>
+              <div class="card" style="--x:54;--y:0;opacity:0.32"><b>7</b><svg class="corner" viewBox="0 0 100 100"><use href="#suit-c"/></svg><svg class="pip" viewBox="0 0 100 100"><use href="#suit-c"/></svg></div>
+              <div class="card" style="--x:108;--y:0;opacity:0.55"><b>7</b><svg class="corner" viewBox="0 0 100 100"><use href="#suit-c"/></svg><svg class="pip" viewBox="0 0 100 100"><use href="#suit-c"/></svg></div>
+              <div class="card" style="--x:216;--y:0;opacity:1"><b>7</b><svg class="corner" viewBox="0 0 100 100"><use href="#suit-c"/></svg><svg class="pip" viewBox="0 0 100 100"><use href="#suit-c"/></svg></div>
+            </div>
+          </div>
+          <h3>Undo has no limit</h3>
+          <p>Take back every move, one at a time, to the first card.</p>
+        </div>
+        <div class="point">
+          <div class="picture felt" aria-hidden="true">
+            <div>
+              <div class="card back" style="--x:57;--y:0"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>
+              <div class="card red" style="--x:159;--y:0"><b>6</b><svg class="corner" viewBox="0 0 100 92"><use href="#suit-h"/></svg><svg class="pip" viewBox="0 0 100 92"><use href="#suit-h"/></svg></div>
+            </div>
+          </div>
+          <h3>Your game waits</h3>
+          <p>Close the app at any time. The same table comes back.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. iPad and night. Pictures of the design: replace with real screenshots of version 2. -->
+  <section class="band sand">
+    <div class="inner stack">
+      <div class="head">
+        <h2>On the sofa,<br>and after dark</h2>
+        <p>Made for iPhone and iPad, held either way. The table goes dark when your phone does.</p>
+      </div>
+      <div class="devices">
+        <img class="ipad" src="assets/game-ipad.webp" width="1815" height="1251" alt="A game on an iPad held sideways, on the blue table" loading="lazy">
+        <img class="night" src="assets/game-phone-dark.webp" width="804" height="1748" alt="The same game on an iPhone, on the dark table" loading="lazy">
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <ul>
-      <li><a href="support.html">Support</a></li>
-      <li><a href="privacy.html">Privacy policy</a></li>
-    </ul>
-    <p>Straight Up Solitaire is a game for iPhone and iPad. App Store is a service mark of Apple Inc.</p>
+<!-- 7. Promise -->
+<div class="band promise on-dark">
+  <div class="inner">
+    <section class="offer">
+      <div class="text">
+        <h2>No ads. No account.<br>No tracking.</h2>
+        <p>We are two developers. We looked for a solitaire app without ads or hidden fees, and did not find one. So we made it.</p>
+        <p>Pay once, and it is yours. It also works offline.</p>
+      </div>
+      <a class="button" href="APP-STORE-URL-TBD">Get it on the App Store</a>
+    </section>
+    <footer>
+      <nav aria-label="Footer">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy policy</a>
+      </nav>
+      <p>App Store is a service mark of Apple Inc. Card pictures: <a href="https://totalnonsense.com/open-source-vector-playing-cards/">Vector Playing Cards</a> by Chris Aguilar, <a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL 3.0</a>.</p>
+    </footer>
   </div>
-</footer>
+</div>
 </body>
 </html>
