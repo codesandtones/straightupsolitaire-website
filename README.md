@@ -48,7 +48,7 @@ Until the custom domain is set up, GitHub serves the site under a `/straightupso
   Check these values against GitHub's current documentation when you set them up.
 - [ ] Wait for the certificate, then enable **Enforce HTTPS**.
 - [ ] Fill in the remaining placeholders:
-  - `APP-STORE-URL-TBD` in `site/index.html` (the App Store link, in two places). If you want Apple's official badge, download it from Apple's marketing resources, host it in `site/assets/`, and follow Apple's badge guidelines; do not hotlink it.
+  - The App Store link is in place in `site/index.html`, in two places. It works only when the app is released. If you want Apple's official badge, download it from Apple's marketing resources, host it in `site/assets/`, and follow Apple's badge guidelines; do not hotlink it.
   - `SUPPORT-EMAIL-TBD` in `site/support.html` and `site/privacy.html` (turn it into a `mailto:` link).
   - `DATE-TBD`, the privacy policy's effective date.
 - [ ] Replace `site/assets/game-ipad.webp` and `site/assets/game-phone-dark.webp`, which are pictures of the design, with real screenshots of version 2.
