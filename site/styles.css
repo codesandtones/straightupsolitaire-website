@@ -192,6 +192,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .button:hover { filter: brightness(1.12); text-decoration: none; }
 .button small { display: block; font-weight: 400; font-size: 0.75rem; opacity: 0.85; }
+.coming-soon { margin: 0; font-size: 1.15rem; font-weight: 600; }
 .store-note { font-size: 0.85rem; color: var(--felt-muted); margin: 0.75rem 0 0; }
 
 /* Sections */
