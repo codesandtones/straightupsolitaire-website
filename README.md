@@ -52,7 +52,7 @@ Until the custom domain is set up, GitHub serves the site under a `/straightupso
   - `SUPPORT-EMAIL-TBD` in `site/support.html` and `site/privacy.html` (turn it into a `mailto:` link).
   - `DATE-TBD`, the privacy policy's effective date.
 - [ ] Replace `site/assets/game-ipad.webp` and `site/assets/game-phone-dark.webp`, which are pictures of the design, with real screenshots of version 2.
-- [ ] Update the answers in `site/support.html` for version 2. They still describe version 1, for example the Large deck and the title screen.
+- [ ] Check the answers in `site/support.html` against version 2 of the app when it is built. They are written from the design's build notes.
 - [ ] Say in the privacy policy that Apple handles the purchase. The home page shows no amount, by design.
 - [ ] Review the privacy policy against the shipping build and the App Store Connect privacy answers. Then remove the draft banner and the `noindex` robots tag from `site/privacy.html`.
 - [ ] Add the privacy policy URL and support URL to App Store Connect.
