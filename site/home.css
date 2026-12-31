@@ -31,7 +31,14 @@
 
 .on-dark :focus-visible { outline-color: var(--gold); }
 
-/* A playing card. --u is one point in the app, where a card is 52.5 x 82.5. */
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("assets/fonts/barlow-semi-condensed-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* A playing card of the Classic deck. --u is one point in the app, where a card is 52.5 x 82.5. */
 
 .card {
   position: relative;
@@ -39,39 +46,52 @@
   display: block;
   width: calc(52.5 * var(--u));
   height: calc(82.5 * var(--u));
-  border-radius: calc(7.5 * var(--u));
-  background: var(--card);
+  border-radius: calc(3.7 * var(--u));
+  background: #fff;
   box-shadow: 0 0 0 calc(0.5 * var(--u)) rgba(23, 48, 77, 0.2), 0 var(--u) calc(3 * var(--u)) rgba(8, 20, 36, 0.3);
-  color: var(--ink);
+  color: #000;
   overflow: hidden;
 }
-.card.red { color: var(--red); }
+.card.red { color: #c8102e; }
 .card b {
   position: absolute;
-  left: calc(4.5 * var(--u));
-  top: var(--u);
-  font-weight: 600;
-  font-size: calc(22 * var(--u));
+  left: calc(1.95 * var(--u));
+  top: calc(-2.6 * var(--u));
+  font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+  font-weight: bold;
+  font-size: calc(22.55 * var(--u));
   line-height: calc(26 * var(--u));
 }
-.card .ten { letter-spacing: calc(-1.5 * var(--u)); }
-.card svg { position: absolute; display: block; fill: currentColor; }
-.card .corner { right: calc(4.5 * var(--u)); top: calc(6 * var(--u)); width: calc(13.5 * var(--u)); }
-.card .pip { left: 50%; bottom: calc(8 * var(--u)); width: calc(32 * var(--u)); transform: translateX(-50%); }
-.card .corner.d { width: calc(10.8 * var(--u)); }
-.card .pip.d { width: calc(25.6 * var(--u)); }
+.card .ten { letter-spacing: calc(-0.3 * var(--u)); }
+.card svg { position: absolute; left: 0; top: 0; display: block; width: 100%; fill: currentColor; }
 .card .face { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(55 * var(--u)); }
-.card .simple {
+
+/* The Simple deck */
+.card.simple { border-radius: calc(5.5 * var(--u)); background: var(--card); color: var(--ink); }
+.card.simple.red { color: var(--red); }
+.simple b {
+  left: calc(3 * var(--u));
+  top: calc(-1.25 * var(--u));
+  font-family: "Barlow Semi Condensed", sans-serif;
+  font-size: calc(25 * var(--u));
+  line-height: 1;
+  letter-spacing: calc(-0.5 * var(--u));
+}
+.simple .corner { left: auto; right: calc(2.5 * var(--u)); top: calc(3.1 * var(--u)); }
+.simple .corner.s { width: calc(14.35 * var(--u)); }
+.simple .corner.h { width: calc(16.3 * var(--u)); top: calc(3.75 * var(--u)); }
+.simple .corner.d { width: calc(13.04 * var(--u)); }
+.simple .pip { left: 50%; top: auto; bottom: calc(9.5 * var(--u)); width: calc(37 * var(--u)); transform: translateX(-50%); }
+.simple .court {
   position: absolute;
   left: calc(3 * var(--u));
-  top: calc(27 * var(--u));
+  bottom: calc(3 * var(--u));
   width: calc(46.5 * var(--u));
-  height: calc(52.5 * var(--u));
+  height: calc(51.5 * var(--u));
   border-radius: calc(4.5 * var(--u));
   background: rgba(49, 90, 131, 0.13);
 }
-.card.red .simple { background: rgba(196, 55, 46, 0.1); }
-.card .simple.plain { background: none; }
+.simple.red .court { background: rgba(196, 55, 46, 0.1); }
 
 .card.back {
   background: var(--back);
@@ -83,7 +103,7 @@
   position: absolute;
   inset: calc(3 * var(--u));
   border: max(1px, var(--u)) solid currentColor;
-  border-radius: calc(5 * var(--u));
+  border-radius: calc(2.5 * var(--u));
 }
 .card.back svg { left: 50%; top: 50%; width: calc(16.8 * var(--u)); transform: translate(-50%, -50%); }
 
@@ -353,7 +373,9 @@
 .promise footer nav a { min-height: 44px; display: flex; align-items: center; text-decoration: none; }
 .promise footer nav a:hover { text-decoration: underline; }
 .promise footer a { color: var(--card); }
-.promise footer p { max-width: none; align-self: center; font-size: 15px; line-height: 22px; }
+.credits { max-width: 100%; }
+.credits p { max-width: none; font-size: 15px; line-height: 22px; overflow-wrap: anywhere; }
+.credits p + p { margin-top: 12px; }
 
 @media (prefers-reduced-motion: reduce) {
   .ace { animation: none; }

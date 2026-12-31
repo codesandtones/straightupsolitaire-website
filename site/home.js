@@ -166,19 +166,18 @@
     nodes.set(key, box.content.firstChild);
     stage.append(box.content);
   };
-  const VIEW = { s: '124.32 111 107.36 122', h: '0 0 100 92', d: '0 0 80 100', c: '0 0 100 100' };
-  const suit = (s, place) => `<svg class="${place} ${s}" viewBox="${VIEW[s]}"><use href="#suit-${s}"/></svg>`;
   const cardHTML = (n) => {
-    const rank = RANKS[floor(n / 4)], s = SUITS[n % 4];
-    const court = 'KQJ'.includes(rank);
-    return `<div class="card${'hd'.includes(s) ? ' red' : ''}"><b${rank === '10' ? ' class="ten"' : ''}>${rank}</b>${suit(s, 'corner')}${
-      court ? `<img class="face" src="assets/cards/${rank.toLowerCase()}${s}.webp" alt="">` : suit(s, 'pip')}</div>`;
+    const rank = RANKS[floor(n / 4)], s = SUITS[n % 4], court = 'KQJ'.includes(rank);
+    return `<div class="card${'hd'.includes(s) ? ' red' : ''}"><b${rank === '10' ? ' class="ten"' : ''}>${rank}</b>`
+      + `<svg viewBox="0 0 52.5 82.5"><use href="#corner-${s}"/>${court ? '' : `<use href="#pip-${s}"/>`}</svg>`
+      + `${court ? `<img class="face" src="assets/cards/${rank.toLowerCase()}${s}.webp" alt="">` : ''}</div>`;
   };
+  const backHTML = '<div class="card back"><svg viewBox="124.32 111 107.36 122"><use href="#suit-s"/></svg></div>';
 
   const STARS = ['#f2c14e', '#f2c14e', '#f8f5ea', '#ff9b8f'];
   const build = () => {
     for (let n = 0; n < 52; n++) add(n, cardHTML(n));
-    for (let n = 0; n < 5; n++) add(`back${n}`, `<div class="card back">${suit('s', '')}</div>`);
+    for (let n = 0; n < 5; n++) add(`back${n}`, backHTML);
     for (let n = 0; n < 36; n++) {
       add(`star${n}`, `<svg class="star" viewBox="0 0 24 24" style="color:${STARS[n % 4]}"><use href="#star"/></svg>`);
     }

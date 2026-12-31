@@ -15,8 +15,8 @@ This is a plain static site in HTML and CSS, in `site/`. It has no build step, n
 | `site/styles.css` | Shared styles; colors and type come from version 2 of the app design. One look, no dark version |
 | `site/favicon.svg` | The app icon |
 | `site/assets/` | Game pictures, link preview image, Apple touch icon |
-| `site/assets/cards/` | Card pictures. `CREDITS.txt` has the license of the jacks, queens and kings; the home page must keep the credit in its last line |
-| `site/assets/fonts/` | Rubik, with its license |
+| `site/assets/cards/` | Card pictures. `CREDITS.txt` has the license of the jacks, queens and kings; the home page must keep the standard credit text at the bottom |
+| `site/assets/fonts/` | Rubik, and Barlow Semi Condensed for the Simple deck, with their licenses |
 
 ## Preview locally
 
@@ -28,7 +28,7 @@ Then open <http://localhost:8000/>. Use a local server rather than `file://` so 
 
 ## Before this goes live
 
-The home page describes version 2 of the app (codesandtones/solitaire#158). A push to `main` publishes the site, so **do not merge the page before the app does what it says**, for example 100 ways to win.
+The home page describes version 2 of the app (codesandtones/solitaire#158). A push to `main` publishes the site, so **do not merge the page before version 2 is on the App Store**.
 
 ## How deployment works
 
@@ -47,12 +47,7 @@ Until the custom domain is set up, GitHub serves the site under a `/straightupso
   - `www`: a `CNAME` record pointing to `codesandtones.github.io`.
   Check these values against GitHub's current documentation when you set them up.
 - [ ] Wait for the certificate, then enable **Enforce HTTPS**.
-- [ ] Fill in the remaining placeholders:
-  - The App Store link is in place in `site/index.html`, in two places. It works only when the app is released. If you want Apple's official badge, download it from Apple's marketing resources, host it in `site/assets/`, and follow Apple's badge guidelines; do not hotlink it.
-  - `SUPPORT-EMAIL-TBD` in `site/support.html` and `site/privacy.html` (turn it into a `mailto:` link).
-  - `DATE-TBD`, the privacy policy's effective date.
+- [ ] Check the App Store link when the app is released. It is in place in `site/index.html`, in two places. It works only when the app is released. If you want Apple's official badge, download it from Apple's marketing resources, host it in `site/assets/`, and follow Apple's badge guidelines; do not hotlink it.
 - [ ] Replace `site/assets/game-ipad.webp` and `site/assets/game-phone-dark.webp`, which are pictures of the design, with real screenshots of version 2.
-- [ ] Check the answers in `site/support.html` against version 2 of the app when it is built. They are written from the design's build notes.
-- [ ] Say in the privacy policy that Apple handles the purchase. The home page shows no amount, by design.
 - [ ] Review the privacy policy against the shipping build and the App Store Connect privacy answers. Then remove the draft banner and the `noindex` robots tag from `site/privacy.html`.
 - [ ] Add the privacy policy URL and support URL to App Store Connect.
