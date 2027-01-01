@@ -28,7 +28,7 @@ Then open <http://localhost:8000/>. Use a local server rather than `file://` so 
 
 ## Before this goes live
 
-The home page describes version 2 of the app (codesandtones/solitaire#158). A push to `main` publishes the site, so **do not merge the page before version 2 is on the App Store**.
+The home page describes version 2 of the app (codesandtones/solitaire#158). A push to `main` publishes the site, and **the site must be live before the app is sent to App Review**, because Apple reads the privacy policy and the support page. Before the merge, the company details must be in the privacy policy, and both developers must have approved it. The App Store button does not work until the app is released.
 
 ## How deployment works
 
