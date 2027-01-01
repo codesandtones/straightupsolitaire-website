@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 52" width="46" height="52" preserveAspectRatio="xMidYMax slice">
+<path fill="#17304d" d="M23 9C12 9 9.5 17 9.5 25C9.5 33 7.5 36 9.5 40H36.5C38.5 36 36.5 33 36.5 25C36.5 17 34 9 23 9Z"/>
+<path fill="#315a83" d="M3 52C3 42 11 37.5 23 37.5C35 37.5 43 42 43 52Z"/><path fill="#f3cfae" d="M19.5 31H26.5V38C26.5 41.5 19.5 41.5 19.5 38Z"/>
+<path fill="none" stroke="#f2c14e" stroke-width="2" d="M14.5 38.8C17 44.8 29 44.8 31.5 38.8"/><circle cx="23" cy="45.6" r="2.1" fill="#f2c14e"/>
+<ellipse cx="23" cy="24.5" rx="8.2" ry="9.5" fill="#f3cfae"/><path fill="#17304d" d="M14 23C14 15 18 13.5 23 13.5C28 13.5 32 15 32 23C29.5 20.5 26 18.5 23 17.5C20 18.5 16.5 20.5 14 23Z"/>
+<circle cx="19.3" cy="24" r="1.25" fill="#17304d"/><circle cx="26.7" cy="24" r="1.25" fill="#17304d"/>
+<path fill="none" stroke="#c4372e" stroke-width="1.6" stroke-linecap="round" d="M20.8 29.6C22 30.6 24 30.6 25.2 29.6"/>
+<path fill="#f2c14e" d="M13.5 14.5L12.5 6.5L18 9.8L23 4L28 9.8L33.5 6.5L32.5 14.5C27 12.3 19 12.3 13.5 14.5Z"/><g fill="#315a83"><circle cx="23" cy="3.6" r="1.7"/><circle cx="12.4" cy="6" r="1.4"/><circle cx="33.6" cy="6" r="1.4"/></g>
+</svg>
