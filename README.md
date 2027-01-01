@@ -28,7 +28,7 @@ Then open <http://localhost:8000/>. Use a local server rather than `file://` so 
 
 ## Before this goes live
 
-The home page describes version 2 of the app (codesandtones/solitaire#158). A push to `main` publishes the site, and **the site must be live before the app is sent to App Review**, because Apple reads the privacy policy and the support page. Before the merge, the company details must be in the privacy policy, and both developers must have approved it. The App Store button does not work until the app is released.
+The home page describes version 2 of the app (codesandtones/solitaire#158). A push to `main` publishes the site, and **the site must be live before the app is sent to App Review**, because Apple reads the privacy policy and the support page. The privacy policy is live as a draft. Before the app is sent to App Review, the company details must be in it, and both developers must have approved it. The App Store button does not work until the app is released.
 
 ## How deployment works
 
@@ -48,6 +48,6 @@ Until the custom domain is set up, GitHub serves the site under a `/straightupso
   Check these values against GitHub's current documentation when you set them up.
 - [ ] Wait for the certificate, then enable **Enforce HTTPS**.
 - [ ] Check the App Store link when the app is released. It is in place in `site/index.html`, in two places. It works only when the app is released. If you want Apple's official badge, download it from Apple's marketing resources, host it in `site/assets/`, and follow Apple's badge guidelines; do not hotlink it.
-- [ ] Fill in `COMPANY-TBD` in `site/privacy.html`: the name, organization number and postal address of the company that publishes the app. Set the effective date to the day when the page goes live.
+- [ ] Fill in `COMPANY-TBD` in `site/privacy.html`: the name, organization number and postal address of the company that publishes the app. Change "Draft from" to "Effective date:" and set the day when the final text goes live.
 - [ ] Review the privacy policy against the shipping build and the App Store Connect privacy answers. Then remove the draft banner and the `noindex` robots tag from `site/privacy.html`.
 - [ ] Add the privacy policy URL and support URL to App Store Connect.
