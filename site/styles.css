@@ -46,7 +46,11 @@ body {
   font-size: 1.125rem;
   line-height: 1.6;
   color: var(--ink);
-  background: var(--sheet);
+  /* Safari colors the areas behind the clock and the toolbar like the page background. */
+  background: var(--table-dark);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 img, svg { max-width: 100%; height: auto; }
@@ -101,13 +105,17 @@ a:hover { text-decoration-thickness: 2px; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { text-decoration: underline; }
 
 .site-footer {
+  flex: 1;
   border-top: 1px solid var(--surface-line);
-  margin-top: 4rem;
   padding: 2rem 0 3rem;
+  background: var(--sheet);
   color: var(--body);
   font-size: 0.95rem;
 }
 .site-footer ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; margin: 0 0 0.75rem; padding: 0; }
+
+.prose { padding-bottom: 4rem; }
+main:has(.prose) { background: var(--sheet); }
 
 /* The blue table (404 page) */
 
