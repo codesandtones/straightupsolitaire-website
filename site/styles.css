@@ -55,6 +55,7 @@ a { color: var(--table); text-underline-offset: 0.15em; }
 a:hover { text-decoration-thickness: 2px; }
 
 :focus-visible { outline: 3px solid var(--table); outline-offset: 3px; border-radius: 4px; }
+.site-header :focus-visible, .hero :focus-visible { outline-color: var(--gold); }
 
 .skip-link {
   position: absolute;

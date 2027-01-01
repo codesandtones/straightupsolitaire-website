@@ -5,12 +5,15 @@
 
   // ---- Thumb demo: CSS moves the cards, this keeps the picture's description true ----
   const thumb = document.querySelector('.thumb');
-  thumb.addEventListener('change', () => {
+  const describe = () => {
     const cards = thumb.querySelector('#cards-top').checked ? 'top' : 'center';
     const deck = thumb.querySelector('#deck-left').checked ? 'left' : 'right';
     thumb.querySelector('.phone').setAttribute('aria-label',
       `The game with the cards at the ${cards} and the deck on the ${deck}`);
-  });
+  };
+  thumb.addEventListener('change', describe);
+  // Safari can bring back the old choices without a change event.
+  addEventListener('pageshow', describe);
 
   // ---- Win stage ----
   // Positions are in points on a 402-point-wide screen, as in the app's design.
