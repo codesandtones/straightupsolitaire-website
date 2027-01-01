@@ -41,7 +41,7 @@
   const reds = (i) => (floor(i / 2) % 13) * 4 + 1 + (i % 2);
 
   const wins = [];
-  const win = (name, count, length, pose, options = {}) => wins.push({ name, count, length, pose, ...options });
+  const win = (name, count, pose, options = {}) => wins.push({ name, count, pose, ...options });
 
   // Spread cards evenly along a drawing made of lines.
   const spread = (paths, count) => {
@@ -68,7 +68,7 @@
   });
   const picture = (name, paths, count, scale, move, options = {}) => {
     const points = spread(paths, count);
-    win(name, count, 5.2, (i, t) => {
+    win(name, count, (i, t) => {
       const p = move([...points[i], 0, scale, 1], t);
       return [CX + p[0], CY + p[1], ...p.slice(2)];
     }, { stars: [[2.3, CX, CY], [3.3, CX, CY - 60]], ...options });
@@ -78,7 +78,7 @@
     return [r * cos(a), r * sin(a), a];
   };
 
-  win('Galaxy', 42, 5.6, (i, t) => {
+  win('Galaxy', 42, (i, t) => {
     const k = floor(i / 3), r = 18 + k * 11.5;
     const a = (i % 3) * TAU / 3 + k * 0.27 + max(0, t - 1.3) * (2.4 - k * 0.09);
     return [CX + r * cos(a), CY + r * sin(a) * 0.92, a / RAD + 90, 0.28 + 0.025 * k];
@@ -90,13 +90,13 @@
     return p;
   }, { stars: [[2.2, 61, 240], [2.5, 201, 190], [2.8, 341, 240]] });
 
-  win('Royal flush', 5, 5.4, (i, t) => {
+  win('Royal flush', 5, (i, t) => {
     const a = (i - 2) * 11, b = cos(PI * clamp((t - 1.4 - i * 0.25) / 0.4));
     const hop = t > 2.9 ? 14 * max(0, sin((t - 2.9) * 5 - i * 0.7)) : 0;
     return [CX + 320 * sin(a * RAD), 650 - 330 * cos(a * RAD) - hop, a, 1.6 * max(0.04, abs(b)), 1, i, b > 0, 1.6];
   }, { stagger: 0.08, face: (i) => [49, 1, 5, 9, 13][i], stars: [[2.9, CX, 200], [3.4, CX, 200]] });
 
-  win('Halo', 16, 5.4, (i, t, n) => {
+  win('Halo', 16, (i, t, n) => {
     const a = i * TAU / n + 1.9 * max(0, t - 1.2), d = sin(a), w = 0.55 + 0.45 * sin(t * 1.3);
     return [CX + 150 * cos(a), CY + (30 + 100 * w) * d, 0, 0.66 + 0.18 * d, 1, 50 + floor(40 * d)];
   }, { stars: [[2.7, CX, CY]] });
@@ -111,26 +111,26 @@
     return [x * g, y * g, atan2(y, x) / RAD + 90, 0.44, 1];
   });
 
-  win('Wave', 24, 5.4, (i, t, n) =>
+  win('Wave', 24, (i, t, n) =>
     [CX - 170 + 340 * i / (n - 1), CY + 62 * sin(i * 0.5 - t * 4.5), 22 * cos(i * 0.5 - t * 4.5), 0.8]);
 
   picture('Diamond', [[[0, -170], [115, 0], [0, 170], [-115, 0], [0, -170]]], 24, 0.6, (p, t) => {
     const w = t > 2.2 ? cos((t - 2.2) * 2.6) : 1;
     return [p[0] * w, p[1], 0, 0.6 * max(0.12, abs(w)), 1, undefined, undefined, 0.6];
-  }, { face: reds, length: 5.6, still: 2.2 });
+  }, { face: reds, still: 2.2 });
 
-  win('Two rings', 28, 5.4, (i, t) => {
+  win('Two rings', 28, (i, t) => {
     const outer = i < 18;
     const [x, y, a] = outer ? ring(i, 18, t, 152, 1.2) : ring(i - 18, 10, t, 82, -1.8);
     return [CX + x, CY + y, a / RAD + 90, outer ? 0.62 : 0.55];
   }, { stars: [[2.6, CX, CY]] });
 
-  win('Caterpillar', 18, 5.6, (i, t, n) => {
+  win('Caterpillar', 18, (i, t, n) => {
     const g = 0.5 + 0.5 * cos(max(0, t - 1.4) * 4);
     return [CX + (i - n / 2) * (15 + 3 * g), CY + 40 - (1 - g) * 95 * sin(PI * i / (n - 1)), 0, 0.82];
   }, { stars: [[3, CX, 200]] });
 
-  win('Pinwheel', 32, 5.4, (i, t) => {
+  win('Pinwheel', 32, (i, t) => {
     const k = floor(i / 8), r = 48 + k * 42;
     const a = (i % 8) * TAU / 8 + k * 0.16 + 9 * ease((t - 1.5) / 3);
     return [CX + r * cos(a), CY + r * sin(a), a / RAD + 120, 0.62];
@@ -141,12 +141,12 @@
     return [...turn(p[0], p[1], a), a / RAD, 0.5, 1];
   }, { stars: [[2.2, 290, 270], [2.8, 250, 350], [3.4, 310, 320]] });
 
-  win('Accordion', 22, 5.4, (i, t, n) => {
+  win('Accordion', 22, (i, t, n) => {
     const m = i - (n - 1) / 2, g = 0.35 + 0.65 * abs(cos(max(0, t - 1.3) * 2.1));
     return [CX + m * 15 * g, CY + m * m * (1 - g) * 0.9, m * (1 - g) * 6, 1.25];
   });
 
-  win('Ring', 20, 5.2, (i, t, n) => {
+  win('Ring', 20, (i, t, n) => {
     const [x, y, a] = ring(i, n, t, 140, 1.5);
     return [CX + x, CY + y, a / RAD + 90, 0.7];
   }, { stars: [[2.4, CX, CY], [3.4, CX, CY]] });
@@ -217,13 +217,18 @@
     for (const [key, node] of nodes) if (!used.has(key)) node.style.opacity = 0;
   };
 
-  const show = (n) => { now = n % wins.length; time = 0; };
+  // A win plays for 5 seconds and slows down at the end. Then nothing moves until the visitor asks
+  // for another one (WCAG 2.2.2).
+  const LENGTH = 5, SLOW = 0.8;
+  let played = 0;
+  const show = (n) => { now = n % wins.length; played = 0; };
   const step = (at) => {
-    time += min(0.05, (at - (last || at)) / 1000);
+    played = min(LENGTH, played + min(0.05, (at - (last || at)) / 1000));
     last = at;
-    if (time > wins[now].length) show(now + 1);
+    const slow = max(0, played - LENGTH + SLOW);
+    time = played - slow * slow / (2 * SLOW);
     draw();
-    frame = requestAnimationFrame(step);
+    if (played < LENGTH) frame = requestAnimationFrame(step);
   };
   // Run only while the stage is on the screen. With Reduce Motion, show one picture.
   const update = () => {
