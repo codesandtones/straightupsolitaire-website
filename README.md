@@ -48,7 +48,6 @@ Until the custom domain is set up, GitHub serves the site under a `/straightupso
   Check these values against GitHub's current documentation when you set them up.
 - [ ] Wait for the certificate, then enable **Enforce HTTPS**.
 - [ ] Check the App Store link when the app is released. It is in place in `site/index.html`, in two places. It works only when the app is released. If you want Apple's official badge, download it from Apple's marketing resources, host it in `site/assets/`, and follow Apple's badge guidelines; do not hotlink it.
-- [ ] Replace `site/assets/game-ipad.webp` and `site/assets/game-phone-dark.webp`, which are pictures of the design, with real screenshots of version 2.
 - [ ] Fill in `COMPANY-TBD` in `site/privacy.html`: the name, organization number and postal address of the company that publishes the app. Set the effective date to the day when the page goes live.
 - [ ] Review the privacy policy against the shipping build and the App Store Connect privacy answers. Then remove the draft banner and the `noindex` robots tag from `site/privacy.html`.
 - [ ] Add the privacy policy URL and support URL to App Store Connect.
