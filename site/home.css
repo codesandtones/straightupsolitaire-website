@@ -8,6 +8,8 @@
   padding: 0 clamp(20px, 5vw, 40px);
 }
 .band { padding: clamp(72px, 9vw, 128px) 0; }
+/* Safari colors the areas behind the clock and the toolbar like the page background. */
+body { background: var(--table); }
 .sheet { background: var(--sheet); }
 .sand { background: var(--sand); overflow: hidden; }
 .stack { display: flex; flex-direction: column; gap: clamp(36px, 4vw, 56px); }
